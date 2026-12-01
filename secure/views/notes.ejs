@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Notes - Vulnerable Lab</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+  <header>
+    <div class="site-title">Vuln Lab</div>
+    <nav class="nav">
+      <a href="/notes">Notes</a> |
+      <a href="/search">Search</a> |
+      <a href="/profile">Profile</a> |
+      <a href="/logout">Logout</a>
+      <% if (user === 'admin') { %> | <a href="/admin">Admin</a><% } %>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>Notes</h1>
+    <p>Logged in as <strong><%= user %></strong></p>
+
+    <h2>Create a new note</h2>
+    <form method="POST" action="/notes">
+      <label>Title <input name="title" required></label>
+      <label>Body <textarea name="body" required></textarea></label>
+      <button type="submit">Create note</button>
+    </form>
+
+    <h2>Your notes</h2>
+    <ul>
+    <% notes.forEach(function(n) { %>
+      <li><a href="/notes/<%= n.id %>"><%= n.title %></a></li>
+    <% }) %>
+    </ul>
+  </div>
+</body>
+</html>

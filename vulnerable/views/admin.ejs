@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Admin - Vulnerable Lab</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+  <header>
+    <div class="site-title">Vuln Lab</div>
+    <nav class="nav">
+      <a href="/notes">Back to notes</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>Admin — All Users</h1>
+    <table>
+      <thead>
+        <tr><th>Username</th><th>Role</th></tr>
+      </thead>
+      <tbody>
+      <% users.forEach(function(u) { %>
+        <tr class="user-row"><td><%= u.username %></td><td><%= u.role %></td></tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

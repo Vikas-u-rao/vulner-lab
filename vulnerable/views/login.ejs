@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Login - Vulnerable Lab</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+  <header>
+    <div class="site-title">Vuln Lab</div>
+    <nav class="nav">
+      <a href="/register">Register</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>Login</h1>
+    <% if (error) { %><p class="flash error"><%= error %></p><% } %>
+    <form method="POST" action="/login">
+      <label>Username <input name="username" required></label>
+      <label>Password <input name="password" type="password" required></label>
+      <button type="submit">Login</button>
+    </form>
+    <p class="muted"><a href="/register">Register an account</a></p>
+  </div>
+</body>
+</html>

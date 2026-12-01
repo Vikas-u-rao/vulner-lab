@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Search - Vulnerable Lab</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+  <header>
+    <div class="site-title">Vuln Lab</div>
+    <nav class="nav">
+      <a href="/notes">Notes</a> |
+      <a href="/profile">Profile</a> |
+      <a href="/logout">Logout</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>Search notes</h1>
+    <form method="GET" action="/search">
+      <label>Search by title <input name="q" value="<%= q %>"></label>
+      <button type="submit">Search</button>
+    </form>
+
+    <% if (q) { %>
+      <h2>Results for: <%- q %></h2>
+      <ul>
+      <% notes.forEach(function(n) { %>
+        <li><%= n.title %></li>
+      <% }) %>
+      </ul>
+    <% } %>
+  </div>
+</body>
+</html>
